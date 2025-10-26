@@ -1,0 +1,437 @@
+
+=================================================
+UNITY 2D PLATFORMER - CODE SNIPPETS COLLECTION
+=================================================
+
+1. PLAYER MOVEMENT SCRIPT (PlayerMovement.cs)
+=================================================
+
+using UnityEngine;
+
+public class PlayerMovement : MonoBehaviour
+{
+    [Header("Movement Settings")]
+    public float moveSpeed = 5f;
+    public float jumpForce = 10f;
+    public float crouchSpeed = 2.5f;
+
+    [Header("Ground Check")]
+    public Transform groundCheck;
+    public float groundCheckRadius = 0.2f;
+    public LayerMask groundLayer;
+
+    private Rigidbody2D rb;
+    private Animator animator;
+    private BoxCollider2D boxCollider;
+    private bool isGrounded;
+    private bool isCrouching;
+    private float moveInput;
+    private Vector2 originalColliderSize;
+    private Vector2 originalColliderOffset;
+
+    void Start()
+    {
+        rb = GetComponent<Rigidbody2D>();
+        animator = GetComponent<Animator>();
+        boxCollider = GetComponent<BoxCollider2D>();
+
+        originalColliderSize = boxCollider.size;
+        originalColliderOffset = boxCollider.offset;
+    }
+
+    void Update()
+    {
+        isGrounded = Physics2D.OverlapCircle(
+            groundCheck.position, 
+            groundCheckRadius, 
+            groundLayer
+        );
+
+        moveInput = Input.GetAxisRaw("Horizontal");
+
+        if (Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.C))
+        {
+            isCrouching = true;
+            HandleCrouch(true);
+        }
+        else
+        {
+            isCrouching = false;
+            HandleCrouch(false);
+        }
+
+        if (Input.GetKeyDown(KeyCode.Space) && isGrounded && !isCrouching)
+        {
+            Jump();
+        }
+
+        UpdateAnimator();
+    }
+
+    void FixedUpdate()
+    {
+        float currentSpeed = isCrouching ? crouchSpeed : moveSpeed;
+        rb.velocity = new Vector2(moveInput * currentSpeed, rb.velocity.y);
+
+        FlipCharacter();
+    }
+
+    void Jump()
+    {
+        rb.velocity = new Vector2(rb.velocity.x, jumpForce);
+    }
+
+    void HandleCrouch(bool crouch)
+    {
+        if (crouch)
+        {
+            boxCollider.size = new Vector2(
+                originalColliderSize.x, 
+                originalColliderSize.y * 0.5f
+            );
+            boxCollider.offset = new Vector2(
+                originalColliderOffset.x,
+                originalColliderOffset.y - (originalColliderSize.y * 0.25f)
+            );
+        }
+        else
+        {
+            boxCollider.size = originalColliderSize;
+            boxCollider.offset = originalColliderOffset;
+        }
+    }
+
+    void FlipCharacter()
+    {
+        if (moveInput > 0)
+        {
+            transform.localScale = new Vector3(1, 1, 1);
+        }
+        else if (moveInput < 0)
+        {
+            transform.localScale = new Vector3(-1, 1, 1);
+        }
+    }
+
+    void UpdateAnimator()
+    {
+        animator.SetBool("isRunning", Mathf.Abs(moveInput) > 0);
+        animator.SetBool("isGrounded", isGrounded);
+        animator.SetBool("isCrouching", isCrouching);
+        animator.SetFloat("yVelocity", rb.velocity.y);
+    }
+
+    void OnDrawGizmosSelected()
+    {
+        if (groundCheck != null)
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireSphere(groundCheck.position, groundCheckRadius);
+        }
+    }
+}
+
+
+2. CAMERA CONTROLLER SCRIPT (CameraController.cs)
+=================================================
+
+using UnityEngine;
+using Cinemachine;
+
+public class CameraController : MonoBehaviour
+{
+    [Header("Cinemachine Settings")]
+    public CinemachineVirtualCamera virtualCamera;
+    public Transform player;
+
+    [Header("Camera Bounds")]
+    public float minX = -10f;
+    public float maxX = 10f;
+    public float minY = -5f;
+    public float maxY = 5f;
+
+    void Start()
+    {
+        if (virtualCamera != null && player != null)
+        {
+            virtualCamera.Follow = player;
+        }
+    }
+
+    void LateUpdate()
+    {
+        Vector3 pos = transform.position;
+        pos.x = Mathf.Clamp(pos.x, minX, maxX);
+        pos.y = Mathf.Clamp(pos.y, minY, maxY);
+        transform.position = pos;
+    }
+}
+
+
+3. PARALLAX BACKGROUND SCRIPT (ParallaxBackground.cs)
+=================================================
+
+using UnityEngine;
+
+public class ParallaxBackground : MonoBehaviour
+{
+    [Header("Parallax Settings")]
+    public Transform cameraTransform;
+    public float parallaxEffectMultiplier = 0.5f;
+
+    private Vector3 lastCameraPosition;
+
+    void Start()
+    {
+        if (cameraTransform == null)
+        {
+            cameraTransform = Camera.main.transform;
+        }
+        lastCameraPosition = cameraTransform.position;
+    }
+
+    void LateUpdate()
+    {
+        Vector3 deltaMovement = cameraTransform.position - lastCameraPosition;
+        transform.position += new Vector3(
+            deltaMovement.x * parallaxEffectMultiplier, 
+            deltaMovement.y * parallaxEffectMultiplier, 
+            0
+        );
+        lastCameraPosition = cameraTransform.position;
+    }
+}
+
+
+4. SIMPLE COLLECTIBLE SCRIPT (Collectible.cs)
+=================================================
+
+using UnityEngine;
+
+public class Collectible : MonoBehaviour
+{
+    [Header("Collectible Settings")]
+    public int pointValue = 10;
+    public AudioClip collectSound;
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            // Add points to score
+            GameManager.Instance.AddScore(pointValue);
+
+            // Play sound if assigned
+            if (collectSound != null)
+            {
+                AudioSource.PlayClipAtPoint(collectSound, transform.position);
+            }
+
+            // Destroy collectible
+            Destroy(gameObject);
+        }
+    }
+}
+
+
+5. GAME MANAGER SCRIPT (GameManager.cs)
+=================================================
+
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class GameManager : MonoBehaviour
+{
+    public static GameManager Instance;
+
+    [Header("Game Stats")]
+    public int currentScore = 0;
+    public int playerLives = 3;
+
+    void Awake()
+    {
+        if (Instance == null)
+        {
+            Instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
+
+    public void AddScore(int points)
+    {
+        currentScore += points;
+        Debug.Log("Score: " + currentScore);
+    }
+
+    public void LoseLife()
+    {
+        playerLives--;
+        if (playerLives <= 0)
+        {
+            GameOver();
+        }
+    }
+
+    public void GameOver()
+    {
+        Debug.Log("Game Over! Final Score: " + currentScore);
+        // Reload current scene or load game over scene
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    public void RestartGame()
+    {
+        currentScore = 0;
+        playerLives = 3;
+        SceneManager.LoadScene(0);
+    }
+}
+
+
+6. UNITY ANIMATOR PARAMETERS SETUP
+=================================================
+
+Animator Parameters yang dibutuhkan:
+- isRunning (Bool): true saat karakter bergerak horizontal
+- isGrounded (Bool): true saat karakter menyentuh ground
+- isCrouching (Bool): true saat tombol crouch ditekan
+- yVelocity (Float): velocity vertikal untuk jump/fall detection
+
+Cara setup di Unity:
+1. Buka Animator window (Ctrl+9)
+2. Klik tab "Parameters"
+3. Klik "+" dan pilih tipe parameter
+4. Beri nama sesuai list di atas
+
+
+7. ANIMATOR TRANSITIONS SETUP
+=================================================
+
+Idle <-> Run:
+- Idle to Run: Condition "isRunning" equals true
+- Run to Idle: Condition "isRunning" equals false
+- Has Exit Time: unchecked
+- Transition Duration: 0.1
+
+Any State -> Jump:
+- Condition: "isGrounded" equals false AND "yVelocity" > 0
+- Has Exit Time: unchecked
+- Transition Duration: 0.25
+
+Jump -> Idle/Run:
+- Condition: "isGrounded" equals true
+- Has Exit Time: unchecked
+- Transition Duration: 0.25
+
+Idle/Run -> Crouch:
+- Condition: "isCrouching" equals true
+- Has Exit Time: unchecked
+- Transition Duration: 0.1
+
+Crouch -> Idle:
+- Condition: "isCrouching" equals false
+- Has Exit Time: unchecked
+- Transition Duration: 0.1
+
+
+8. UNITY IMPORT SETTINGS FOR SPRITES
+=================================================
+
+Texture Type: Sprite (2D and UI)
+Sprite Mode: Multiple (untuk sprite sheets)
+Pixels Per Unit: 32 (atau sesuai ukuran sprite)
+Filter Mode: Point (no filter) - untuk pixel art
+Compression: None
+Max Size: 2048 atau 4096
+
+Untuk Tileset:
+- Sama seperti di atas
+- Generate Physics Shape: checked (opsional)
+
+
+9. CINEMACHINE VIRTUAL CAMERA SETTINGS
+=================================================
+
+Follow Target: Player Transform
+Look At Target: (kosong untuk 2D)
+
+Body Settings:
+- Body: Framing Transposer
+- Lookahead Time: 0.2
+- Lookahead Smoothing: 10
+- Lookahead Ignore Y: checked
+- Screen X: 0.5
+- Screen Y: 0.5
+- Damping X: 1
+- Damping Y: 1
+
+Lens Settings:
+- Orthographic: checked
+- Orthographic Size: 5 (adjust sesuai zoom level)
+
+
+10. LAYER SETUP FOR 2D PLATFORMER
+=================================================
+
+Layers yang diperlukan:
+1. Default (0) - untuk general objects
+2. Player (8) - untuk player character
+3. Ground (9) - untuk platforms dan walls
+4. Enemy (10) - untuk enemies
+5. Collectible (11) - untuk items
+
+Physics 2D Collision Matrix (Edit > Project Settings > Physics 2D):
+- Player collides with: Ground, Enemy
+- Enemy collides with: Ground, Player
+- Collectible collides with: (nothing, use triggers)
+- Ground collides with: Player, Enemy
+
+
+11. INPUT SETTINGS
+=================================================
+
+Default Unity Input (Edit > Project Settings > Input):
+- Horizontal: A/D atau Left/Right arrows
+- Vertical: W/S atau Up/Down arrows (untuk ladder climbing jika ada)
+- Jump: Space
+- Fire1: Left Ctrl atau Mouse Left (untuk attack jika ada)
+
+Untuk New Input System (jika menggunakan):
+Install via Package Manager > Input System
+Buat Input Actions asset dan define:
+- Movement (Vector2)
+- Jump (Button)
+- Crouch (Button)
+
+
+12. BUILD SETTINGS TIPS
+=================================================
+
+Platform: PC, Mac & Linux Standalone (atau sesuai target)
+Architecture: x86_64 (64-bit)
+
+Player Settings yang penting:
+- Company Name: [Nama Developer]
+- Product Name: [Nama Game]
+- Default Icon: [Game Icon]
+- Resolution: 1920x1080 atau 1280x720 (windowed)
+- Fullscreen Mode: Windowed atau Fullscreen Window
+- Quality Settings: Medium atau High
+
+Optimization:
+- Disable unnecessary quality levels
+- Set Vsync: Every V Blank
+- Anti Aliasing: Disabled (untuk pixel art)
+
+
+=================================================
+END OF CODE SNIPPETS
+=================================================
+
+Note: Semua script di atas dapat langsung digunakan dalam 
+Unity project. Pastikan namespace dan component references 
+sudah benar sebelum compile.

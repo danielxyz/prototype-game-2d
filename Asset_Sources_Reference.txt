@@ -1,0 +1,257 @@
+
+=================================================
+SUMBER ASSET GRATIS UNTUK GAME 2D PLATFORMER
+=================================================
+
+1. TILESET DAN SPRITE COLLECTIONS
+=================================================
+
+itch.io Game Assets:
+- URL: https://itch.io/game-assets/free/genre-platformer
+- Konten: Ribuan tileset gratis, character sprites, animations
+- License: Bervariasi (check individual assets)
+- Kualitas: Excellent - dari berbagai artist
+
+Kenny.nl:
+- URL: https://kenney.nl/assets
+- Konten: 1000+ game assets (sprites, UI, audio)
+- License: CC0 (Public Domain) - bebas digunakan
+- Kualitas: High quality, consistent style
+
+OpenGameArt.org:
+- URL: https://opengameart.org/
+- Konten: Community-driven, banyak variasi style
+- License: Bervariasi (CC-BY, CC0, GPL)
+- Kualitas: Varies - check preview
+
+Gameart2d.com Free Assets:
+- URL: https://www.gameart2d.com/freebies.html
+- Konten: High quality 2D game assets
+- License: Free for commercial use
+- Kualitas: Professional grade
+
+Craftpix.net Free Assets:
+- URL: https://craftpix.net/freebies/
+- Konten: 2D game sprites, tilesets, GUI
+- License: Free with attribution
+- Kualitas: Very high quality
+
+
+2. CHARACTER SPRITES DAN ANIMATIONS
+=================================================
+
+Brackeys First Game Asset Pack:
+- URL: https://brackeysgames.itch.io/brackeys-platformer-bundle
+- Konten: Complete 2D platformer asset pack
+- License: Free untuk personal & commercial
+- Include: Character, tiles, background, audio
+
+Pixel Adventure Asset Pack:
+- URL: https://pixelfrog-assets.itch.io/pixel-adventure-1
+- Konten: Animated characters, enemies, tiles
+- License: Free dengan credit
+- Style: Vibrant pixel art
+
+Tiny Swords Assets:
+- URL: https://pixelfrog-assets.itch.io/tiny-swords
+- Konten: Top-down dan side-view sprites
+- License: Free dengan credit
+- Style: Cute mini characters
+
+
+3. BACKGROUND DAN ENVIRONMENT
+=================================================
+
+Free Parallax Backgrounds:
+- URL: https://craftpix.net/freebies/free-parallax-backgrounds/
+- Konten: Multi-layer parallax backgrounds
+- Themes: Forest, mountain, desert, city, space
+
+Bevouliin Free Game Backgrounds:
+- URL: https://free-game-assets.itch.io/
+- Konten: High resolution backgrounds
+- Format: Layered PNG files
+
+GameDev Market Free Assets:
+- URL: https://www.gamedevmarket.net/category/2d/?type=free
+- Konten: Various 2D assets termasuk backgrounds
+- License: Free tier available
+
+
+4. AUDIO (MUSIC DAN SOUND EFFECTS)
+=================================================
+
+Freesound.org:
+- URL: https://freesound.org/
+- Konten: Community sound library
+- License: CC licenses (vary by file)
+- Kualitas: Professional recordings
+
+Incompetech (Kevin MacLeod):
+- URL: https://incompetech.com/music/
+- Konten: Royalty-free music library
+- License: Free dengan attribution
+- Genres: Banyak pilihan genre
+
+Purple Planet Music:
+- URL: https://www.purple-planet.com/
+- Konten: Free background music
+- License: Attribution required
+- Quality: Professionally produced
+
+Zapsplat:
+- URL: https://www.zapsplat.com/
+- Konten: Sound effects library
+- License: Free dengan attribution
+- Categories: Comprehensive SFX collection
+
+Mixkit:
+- URL: https://mixkit.co/free-sound-effects/game/
+- Konten: Game sound effects
+- License: Free untuk commercial use
+- Quality: High quality modern SFX
+
+
+5. UI ELEMENTS DAN GUI
+=================================================
+
+Kenney UI Pack:
+- URL: https://kenney.nl/assets/ui-pack
+- Konten: Complete UI elements
+- License: CC0 (Public Domain)
+- Include: Buttons, panels, icons
+
+Itch.io UI Collections:
+- URL: https://itch.io/game-assets/tag-ui
+- Konten: Various UI packs
+- Styles: Pixel art, modern, fantasy
+
+Game-icons.net:
+- URL: https://game-icons.net/
+- Konten: 4000+ game icons
+- License: CC-BY 3.0
+- Format: SVG, PNG
+
+
+6. FONTS UNTUK GAME
+=================================================
+
+Google Fonts:
+- URL: https://fonts.google.com/
+- License: Open source
+- Recommended untuk UI: Press Start 2P, VT323, Bungee
+
+DaFont:
+- URL: https://www.dafont.com/
+- Categories: Berbagai style font
+- License: Check individual fonts
+- Popular: Pixel fonts, retro game fonts
+
+FontStruct:
+- URL: https://fontstruct.com/
+- Konten: User-created fonts
+- Great for: Pixel dan retro style
+
+
+7. PARTICLE EFFECTS
+=================================================
+
+Unity Particle Pack (Asset Store):
+- Free dari Unity Technologies
+- Include: Various particle systems
+- Konten: Explosions, magic, smoke, etc.
+
+Brackeys Particle Effects:
+- Available di Unity forum
+- Simple 2D particle sprites
+- Easy to implement
+
+
+8. TOOLS UNTUK MEMBUAT ASSET SENDIRI
+=================================================
+
+Sprite Creation:
+- Piskel: https://www.piskelapp.com/ (Free, web & desktop)
+- Aseprite: https://www.aseprite.org/ (Paid, $20)
+- GIMP: https://www.gimp.org/ (Free, open source)
+- Krita: https://krita.org/ (Free, open source)
+
+Tilemap Creation:
+- Tiled Map Editor: https://www.mapeditor.org/ (Free)
+- PyxelEdit: https://pyxeledit.com/ (Paid)
+
+Animation:
+- DragonBones: http://dragonbones.com/ (Free)
+- Spine: http://esotericsoftware.com/ (Paid)
+
+Audio Creation:
+- LMMS: https://lmms.io/ (Free DAW)
+- Audacity: https://www.audacityteam.org/ (Free audio editor)
+- Bfxr: https://www.bfxr.net/ (Free SFX generator)
+- ChipTone: https://sfbgames.itch.io/chiptone (Free retro SFX)
+
+
+9. CARA MENGGUNAKAN ASSET DARI STORE (50% RULE)
+=================================================
+
+Sesuai ketentuan tugas, maksimal 50% asset dari store:
+
+Strategi Kombinasi:
+1. Buat karakter sendiri (100% original) ✓
+2. Gunakan tileset dari store, tapi modifikasi warna/details (50% original)
+3. Buat 2-3 animation frames sendiri, gunakan reference dari store
+4. Background: layer composition sendiri dari multiple sources
+5. Audio: kombinasi free assets dengan editing sendiri
+
+Tips Legal:
+- Selalu baca license agreement asset
+- Berikan credit jika diminta
+- Simpan screenshot license terms untuk dokumentasi
+- Untuk commercial use, pastikan license allow
+
+
+10. QUALITY CHECKLIST UNTUK ASSET
+=================================================
+
+Sebelum menggunakan asset, check:
+
+Visual Assets:
+□ Resolution cukup tinggi (minimal 512px untuk sprites)
+□ Style konsisten dengan asset lain
+□ Format file supported (PNG dengan transparency)
+□ License jelas dan legal
+
+Audio Assets:
+□ Sample rate minimal 44.1kHz
+□ Format: WAV atau OGG (hindari MP3 untuk game)
+□ Volume levels konsisten
+□ No clipping atau distortion
+
+Tileset:
+□ Tile edges seamless (bisa connect tanpa visible seams)
+□ Power of 2 dimensions (16x16, 32x32, 64x64)
+□ Consistent pixel density
+□ Complete set (corners, edges, centers)
+
+
+=================================================
+TIPS AKHIR
+=================================================
+
+1. Bookmark semua resource links untuk future projects
+2. Organize downloaded assets dalam folder structure yang baik
+3. Keep license.txt file dalam project untuk reference
+4. Mix dan match assets dari different sources carefully
+5. Modify store assets untuk make them unique
+6. Credit artists jika diminta oleh license
+7. Build personal asset library over time
+
+Untuk tugas ini, focus pada:
+- 100% original character sprites (Piskel)
+- Mix of free tilesets (modified untuk uniqueness)
+- Free audio assets (dengan proper attribution)
+- Total originality > 50% untuk pass requirement
+
+=================================================
+END OF ASSET SOURCES REFERENCE
+=================================================

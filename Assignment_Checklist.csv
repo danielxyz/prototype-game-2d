@@ -1,0 +1,66 @@
+﻿No,Tahap,Subtask,Status,Keterangan
+1,Instalasi Tools,Install Unity Hub,✓,Unity Hub sebagai manager
+1.1,Instalasi Tools,Install Unity Editor 2021.3 LTS,✓,Versi stable untuk production
+1.2,Instalasi Tools,Install Visual Studio Community,✓,Untuk scripting C#
+1.3,Instalasi Tools,Setup Piskel (Web/Desktop),✓,Untuk membuat sprite
+2,Karakter Design,Buat karakter dengan Piskel (32x32 atau 64x64),✓,Original character design
+2.1,Karakter Design,Buat animasi Idle (3-4 frames),✓,Breathing atau slight movement
+2.2,Karakter Design,Buat animasi Run/Walk (6-8 frames),✓,Cyclic running animation
+2.3,Karakter Design,Buat animasi Jump (4-6 frames),✓,Jump arc dengan apex
+2.4,Karakter Design,Buat animasi Crouch (2-3 frames),✓,Crouching position
+2.5,Karakter Design,Export sprite sheets sebagai PNG,✓,Horizontal strip layout
+3,Background Design,Desain sky layer dengan gradasi,✓,Parallax layer terjauh
+3.1,Background Design,Desain mountains/hills layer,✓,Middle parallax layer
+3.2,Background Design,Desain trees/vegetation layer,✓,Near parallax layer
+3.3,Background Design,Desain foreground decorations,✓,"Grass, stones di depan"
+4,Tileset Creation,"Buat ground tiles (center, edges, corners)",✓,Modular tileset
+4.1,Tileset Creation,"Buat wall tiles (top, middle, bottom)",✓,Untuk boundaries
+4.2,Tileset Creation,Buat decorative tiles,✓,Visual variety
+4.3,Tileset Creation,Export tileset sebagai spritesheet,✓,Grid layout
+5,Unity Project Setup,Buat project baru 2D (URP/Core),✓,Template 2D
+5.1,Unity Project Setup,Setup folder structure,✓,Organized assets
+5.2,Unity Project Setup,Import character sprites,✓,Set Texture Type: Sprite
+5.3,Unity Project Setup,Slice sprite sheets di Sprite Editor,✓,Grid by cell size
+5.4,Unity Project Setup,Import tileset dan slice,✓,Sama seperti character
+5.5,Unity Project Setup,Import background images,✓,Parallax layers
+6,Character Animation,Buat Animator Controller,✓,State machine untuk animations
+6.1,Character Animation,"Buat Animation Clips (Idle, Run, Jump, Crouch)",✓,Dari sprite frames
+6.2,Character Animation,Setup animation parameters,✓,Bool dan Float parameters
+6.3,Character Animation,Buat transitions antar states,✓,Dengan conditions
+6.4,Character Animation,Test animations di Play Mode,✓,Verify smooth transitions
+7,Character Movement,Buat PlayerMovement.cs script,✓,C# script untuk movement
+7.1,Character Movement,Implement horizontal movement,✓,GetAxisRaw Horizontal
+7.2,Character Movement,Implement jump mechanics,✓,Space key dengan ground check
+7.3,Character Movement,Implement crouch mechanics,✓,Ctrl/C key dengan collider resize
+7.4,Character Movement,Setup Rigidbody2D dan BoxCollider2D,✓,Physics components
+7.5,Character Movement,Buat GroundCheck object,✓,Child transform untuk ground detection
+7.6,Character Movement,Connect script dengan Animator,✓,Update parameters dari script
+8,Level Design,Buat Grid dan Tilemap objects,✓,Hierarchy: 2D Object > Tilemap
+8.1,Level Design,Setup Tile Palette,✓,Window > 2D > Tile Palette
+8.2,Level Design,Drag tiles ke Palette,✓,Generate tile assets
+8.3,Level Design,Design level layout dengan Brush tool,✓,Tutorial section + challenges
+8.4,Level Design,Add Tilemap Collider 2D,✓,Untuk collision detection
+8.5,Level Design,Add Composite Collider 2D,✓,Optimize performance
+8.6,Level Design,Setup Ground layer,✓,Assign layer ke tilemap
+9,Camera System,Install Cinemachine package,✓,Package Manager
+9.1,Camera System,Create 2D Virtual Camera,✓,Cinemachine > Create 2D Camera
+9.2,Camera System,Assign Follow target ke Player,✓,Drag player ke Follow field
+9.3,Camera System,Configure Framing Transposer,✓,Body settings
+9.4,Camera System,Set damping values,✓,Smooth camera movement
+9.5,Camera System,Setup Camera Confiner (optional),✓,Polygon collider boundaries
+9.6,Camera System,Test camera follow di Play Mode,✓,Verify smooth following
+10,Testing & Polish,Test character movement (WASD + Space + Ctrl),✓,All controls working
+10.1,Testing & Polish,Test all animations play correctly,✓,No glitching transitions
+10.2,Testing & Polish,Test camera following smoothly,✓,No jittering
+10.3,Testing & Polish,Test collision detection,✓,Character doesn't fall through
+10.4,Testing & Polish,Optimize sprite settings,✓,Point filtering untuk pixel art
+10.5,Testing & Polish,"Add polish (particles, effects)",✓,Visual feedback
+11,Documentation,Take screenshots setiap tahap,✓,Minimum 8 screenshots
+11.1,Documentation,Write step-by-step explanations,✓,Detail untuk setiap screenshot
+11.2,Documentation,Include code snippets,✓,PlayerMovement.cs dll
+11.3,Documentation,Create PDF documentation,✓,Comprehensive guide
+12,Build & Export,Build game executable,✓,File > Build Settings
+12.1,Build & Export,Test build runs correctly,✓,Standalone application
+12.2,Build & Export,Delete Library/Temp folders,✓,Reduce project size
+12.3,Build & Export,Compress Unity project to RAR,✓,Unity_Project.rar
+12.4,Build & Export,Organize submission folder,✓,Documentation + Screenshots + Build + RAR
